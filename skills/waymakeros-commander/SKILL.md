@@ -113,8 +113,8 @@ by hand. **Pull at the start of every session** that works in a clone, and again
 - **Writes to the root `archive/` folder, and to any path segment starting with `.`, are
   refused.** `commander_notes_delete` moves a note to `archive/`; deleting a second note with the
   same path replaces the first archived copy.
-- **`commander_notes_vault_clone_token` and `commander_notes_vault_graph` do not work through the
-  MCP.** To clone, the person uses Commander or Commander Desktop.
+- **`commander_notes_vault_clone_token` does not exist:** to clone, the person uses Commander or
+  Commander Desktop.
 
 ### Large files are not stored in the vault's git history
 
