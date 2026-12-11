@@ -135,6 +135,26 @@ The vault keeps a small `<name>.workspace-ref` pointer in its place.
 - **`commander_vault_compact` rewrites the vault's history and force-pushes it.** Run it only when
   the person explicitly asks. After it runs, every existing clone must be re-cloned, not pulled.
 
+### Going back in time (MyVault and team brains)
+
+Every save is a version (a git commit) with a 40-character id. Editing or deleting a file never
+loses it: an earlier version can always be read, and reading one changes nothing.
+
+- **A file you know the path of:** `commander_notes_history(path)` lists its versions; read one with
+  `commander_notes_read_at_ref(path, ref)`.
+- **A file that was deleted, or whose path you don't know:** `commander_notes_recent(since)` lists
+  what changed, deletions included. A deleted file has `kind: "deleted"`; read it at `before`
+  (the version just before the deletion). To see everything the vault held then, use
+  `commander_notes_list_at_ref(ref)`.
+- **The vault as it was on a date:** take a `ref` from `commander_notes_recent` near that date and
+  call `commander_notes_list_at_ref`.
+- **To bring a version back:** in your own vault, `commander_notes_restore_version(path, ref)` adds a
+  new version with the old content (history is never rewritten). In a team brain, agents can read
+  but not yet write: tell the person what you found and where.
+- **A team brain:** pass `vault` (an id from `commander_vault_list`) to any notes read tool. A vault
+  you can't open answers "not found", exactly like one that doesn't exist.
+- In a clone, `git log -- <path>`, `git log --diff-filter=D --name-only` and `git show <ref>:<path>`
+  do the same. **Never `git checkout` an old version and push it.**
 ## 4. Mail tools act inside a real person's mailbox
 
 `commander_email_*` work inside **the connected person's own mailbox**: the one they read in their
@@ -180,7 +200,7 @@ lost, including anything that goes with it.
 | Call | Undo with |
 |---|---|
 | `commander_notes_delete` (moves the note to `archive/`) | `commander_notes_restore` |
-| `commander_notes_update` | `commander_notes_history`, then `commander_notes_restore_version` (last 50 versions; `truncated: true` means older history exists, so the oldest entry is not the note's creation) |
+| `commander_notes_update` | `commander_notes_history`, then `commander_notes_restore_version` (last 50 versions; `truncated: true` means older history exists, so the oldest entry is not the note's creation); a deleted note: `commander_notes_recent`, then `commander_notes_read_at_ref` at `before` |
 | `commander_document_update` with `status: archived` | `commander_document_update` with `status: private` or `published` |
 | `commander_email_move` / `commander_shared_inbox_move` | Move it back. A shared-inbox move takes the whole thread. |
 | `commander_role_assign` with `action: unassign` | `commander_role_assign` |
