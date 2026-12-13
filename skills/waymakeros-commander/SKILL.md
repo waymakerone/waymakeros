@@ -239,7 +239,6 @@ lost, including anything that goes with it.
 |---|---|
 | `commander_notes_delete` (moves the note to `archive/`) | `commander_notes_restore` |
 | `commander_notes_update` | `commander_notes_history`, then `commander_notes_restore_version` (last 50 versions; `truncated: true` means older history exists, so the oldest entry is not the note's creation); a deleted note: `commander_notes_recent`, then `commander_notes_read_at_ref` at `before` |
-| `commander_document_update` with `status: archived` | `commander_document_update` with `status: private` or `published` |
 | `commander_email_move` / `commander_shared_inbox_move` | Move it back. A shared-inbox move takes the whole thread. |
 | `commander_role_assign` with `action: unassign` | `commander_role_assign` |
 | `commander_workspace_link_remove` | `commander_workspace_link_add` |
@@ -258,7 +257,7 @@ lost, including anything that goes with it.
 | `commander_app_revoke_all` | Every subscription to your app. All subscribers lose access at once. |
 | `commander_notes_hard_delete`, `commander_vault_delete`, `commander_vault_compact` | The note or file, or (for compact) the vault's old history |
 
-**There's no MCP delete for** documents (archive them instead), goals, projects, workspaces,
+**There's no MCP delete for** documents (archive them in Commander instead), goals, projects, workspaces,
 roles, people or taskboards. If the person wants one removed, they do it in Commander. The CLI has
 delete commands for several of these: treat every CLI `delete` as permanent.
 
@@ -301,6 +300,12 @@ These are rich-text documents. Notes belong in MyVault.
   characters. Send `content` as structured (Tiptap JSON) content. **When you send `content`, send
   a plain-text `text_content` too**: it is what search and summaries read, and nothing fills it
   in for you.
+- **Pass `base_updated_at` when you update a document.** It is the `updated_at` you got from
+  `commander_document_get`. If someone changed the document since, you get a 409 and nothing is saved:
+  read it again and redo your change. Without it, your update overwrites theirs. It doesn't
+  protect you from the editor's own copy, below.
+- **Publish and archive existing documents in Commander.** `commander_document_update` refuses
+  both, and an archived document can't be brought back yet.
 - **Do not update the `content` of a document someone has opened in Commander.** Once a document
   has been opened in the editor, the editor keeps its own copy. `commander_document_update` changes
   the stored content, reports success, and the person still sees the old text; their next edit then
