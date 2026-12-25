@@ -322,10 +322,10 @@ These are rich-text documents. Notes belong in MyVault.
 
 Sheets is retired. The tools read the ones a person already has and can't change them:
 `commander_sheet_list`, `commander_sheet_get`, `commander_sheet_get_cells`,
-`commander_sheet_get_columns`. For new structured data, use a table (`commander_table_create`).
+`commander_sheet_get_columns`. For a new sheet, such as a budget or a forecast, make a Spark with a sheet
+in it (`commander_spark_sheet_create`). For records people add to over time, use a table
+(`commander_table_create`).
 
-- `commander_sheet_create` is only for when the person asks for an old-style Sheet. It starts empty,
-  and no tool can fill it in: the person does that in Commander.
 - Rows and columns are zero-indexed in what `get_cells` returns. A1 ranges are used everywhere else.
 - If `get_cells` returns no cells for a sheet you can see has data, the MCP cannot read that sheet's
   layout. Don't tell the person it is empty: read it with `commander_sheet_get`, or export it.
