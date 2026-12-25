@@ -2,7 +2,7 @@
 name: waymakeros
 description: >-
   Entry point for working in WaymakerOS through its MCP server or the `waymaker` CLI. Says which
-  playbook to load for the job: Commander (tasks, documents, sheets, goals, people, calendar, mail,
+  playbook to load for the job: Commander (tasks, documents, tables, goals, people, calendar, mail,
   MyVault), Commander Desktop (agents in the Mac app's terminals), or Host (apps, databases,
   releases). Load it whenever a Waymaker MCP server is connected, or the person mentions
   WaymakerOS, Waymaker, Commander, MyVault or Host. Trigger phrases: "Waymaker", "WaymakerOS",
@@ -13,7 +13,7 @@ description: >-
 
 WaymakerOS has three layers:
 
-- **Commander**: the business tools a team works in every day. Tasks, documents, sheets, goals,
+- **Commander**: the business tools a team works in every day. Tasks, documents, tables, goals,
   the org chart, calendar, mail and each person's MyVault.
 - **Host**: where you build and run the organisation's own apps, databases and serverless
   functions.
@@ -27,7 +27,7 @@ report success without doing what you meant. **Load the one for your job before 
 
 | You're about to… | Load |
 |---|---|
-| Create or change tasks, boards, documents, sheets, goals, roles, events or workspaces | `waymakeros-commander` |
+| Create or change tasks, boards, documents, tables, goals, roles, events or workspaces | `waymakeros-commander` |
 | Read, write or move MyVault notes or files, or work in a vault clone | `waymakeros-commander` (§3) |
 | Read or triage someone's mail or a shared inbox | `waymakeros-commander` (§4) |
 | Delete or archive anything in Commander | `waymakeros-commander` (§5) |

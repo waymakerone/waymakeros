@@ -3,10 +3,10 @@ name: waymakeros-commander
 description: >-
   Work in Waymaker Commander through the MCP server or the `waymaker` CLI: the order to do things
   in, the prerequisites that dead-end you, and the calls that report success without doing what you
-  meant. Use before creating tasks, documents, sheets, goals, roles or calendar events, before
+  meant. Use before creating tasks, documents, tables, goals, roles or calendar events, before
   reading or triaging someone's mail or a shared inbox, and before touching MyVault notes or files.
   Trigger phrases: "add a task in Commander", "create a Commander document", "update the doc",
-  "fill in the sheet", "write to my vault", "save this to MyVault", "my vault note is missing",
+  "export an old sheet", "write to my vault", "save this to MyVault", "my vault note is missing",
   "triage my inbox", "check the shared inbox", "set up a workspace", "book a meeting in Waymaker",
   "update the org chart", "who reports to".
 ---
@@ -49,7 +49,7 @@ Organisation
 ├── Roles (org chart), Teams, Goals, People   ← organisation-wide
 └── Workspaces                                 ← a department, client or business area
     └── Projects
-        └── Taskboards (→ columns, layers → tasks), Documents, Sheets, Folders, Sparks
+        └── Taskboards (→ columns, layers → tasks), Documents, Tables, Folders, Sparks
 ```
 
 - **Find before you create.** `commander_workspace_list` → `commander_project_list(workspace_id)`
@@ -248,7 +248,6 @@ lost, including anything that goes with it.
 | Call | What goes with it |
 |---|---|
 | `commander_task_delete` | Its subtasks, comments, checklist, attachments and time entries |
-| `commander_sheet_delete` | All its data and version history |
 | `commander_table_delete` / `commander_table_row_delete` | Every row / that row |
 | `commander_layer_delete` | Its child layers. Tasks stay on the board, unlayered. |
 | `commander_event_delete` | For a recurring event, the **whole series**. There's no single-occurrence delete. |
@@ -319,28 +318,21 @@ These are rich-text documents. Notes belong in MyVault.
 - From the CLI, `waymaker docs create -c` and `docs update -c` set only the search text: the
   document opens empty, or unchanged.
 
-### Sheets
+### Old Sheets
 
-- **Rows and columns are zero-indexed** in `commander_sheet_set_cell`, in `col_index` for
-  `set_column_type` / `remove_column_type`, and in what `get_cells` returns. A1 ranges are used
-  everywhere else.
-- **Before writing to a sheet people edit in Commander, read it.** If `commander_sheet_get_cells`
-  returns no cells for a sheet you can see has data, **stop and do not write**: the MCP cannot read
-  that sheet's layout, and a write can damage it. Tell the person. Sheets created through the MCP
-  and only written through it are fine.
-- `set_range` and `apply_formula` take up to 1,000 cells per call, and `set_range` is atomic: one
-  bad cell aborts the whole write. **Missing cells in a ragged `values_2d` are skipped**, not
-  blanked; check `cells_written`. `null` writes an empty cell.
-- **Formulas are not calculated by the server.** `apply_formula` stores the formula with an empty
-  value; `get_cells` returns stored values, not results. The person sees results in Commander.
-- **Every write saves a full copy, with no check for concurrent writers.** Don't write to the same
-  sheet from two agents at once; the later write wins.
-- `get_cells` returns at most 5,000 cells. Check `truncated` and read in ranges.
-- Declare typed columns *after* creating the sheet, with `commander_sheet_set_column_type`. To
-  write a header into a typed column, pass `coerce: false`. A percent column turns `"15%"` into
-  0.15 but keeps a bare `15` as 15 (1500%). A date column reads a date with no offset as UTC.
-  A formula column refuses plain values.
-- `commander_sheet_validate_formulas` checks syntax only.
+Sheets is retired. The tools read the ones a person already has and can't change them:
+`commander_sheet_list`, `commander_sheet_get`, `commander_sheet_get_cells`,
+`commander_sheet_get_columns`. For new structured data, use a table (`commander_table_create`).
+
+- `commander_sheet_create` is only for when the person asks for an old-style Sheet. It starts empty,
+  and no tool can fill it in: the person does that in Commander.
+- Rows and columns are zero-indexed in what `get_cells` returns. A1 ranges are used everywhere else.
+- If `get_cells` returns no cells for a sheet you can see has data, the MCP cannot read that sheet's
+  layout. Don't tell the person it is empty: read it with `commander_sheet_get`, or export it.
+- `get_cells` returns stored values, not results: a formula may have an empty value. It returns at
+  most 5,000 cells, so check `truncated` and read in ranges.
+- To export one as CSV: `waymaker sheets export <id>`, one file for each tab. It won't replace a file
+  unless you add `--force`. `waymaker sheets list --all` lists every sheet the person can open.
 
 ### Goals
 

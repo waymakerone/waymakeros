@@ -194,7 +194,7 @@ and Desktop asks it. Both apps are installed and updated through Companion.
 - **Switching organisation** is in the account menu at the bottom of the sidebar. A linked
   project from another organisation shows *(not in this organisation)*. Switch back before using
   it.
-- **Cloud tabs** (taskboards, docs, sheets and the rest) are the Commander web app inside Desktop,
+- **Cloud tabs** (taskboards, docs, tables and the rest) are the Commander web app inside Desktop,
   signed in as the same person.
 
 ## Don't promise what isn't there

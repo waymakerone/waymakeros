@@ -7,7 +7,7 @@ short: it routes to the playbook for the job.
 
 | Skill | For |
 |---|---|
-| `waymakeros-commander` | Commander through MCP / CLI — tasks, documents, sheets, goals, people, calendar, mail, MyVault |
+| `waymakeros-commander` | Commander through MCP / CLI — tasks, documents, tables, goals, people, calendar, mail, MyVault |
 | `waymakeros-commander-desktop` | Agents running in Commander Desktop's terminals on a Mac |
 | `waymakeros-host` | Building and releasing on Host |
 
