@@ -339,8 +339,10 @@ it is not available to you — ask; do not put a model provider's own key in the
 - **One key per Solution:** `waymaker host ai keys create <solution> <name>`. It is shown **once**;
   store it in the app's environment straight away. A lost key cannot be shown again — revoke it and
   create another.
-- **Endpoint `https://ai.waymakerone.com/v1`**, compatible with the OpenAI and Anthropic SDKs: change
-  the base URL and key only. Model names are `provider/model`.
+- **Base URL: `https://ai.waymakerone.com/v1` for the OpenAI SDK, `https://ai.waymakerone.com` for the
+  Anthropic SDK** (it adds `/v1/messages` itself). Change the base URL and key only. Model names are
+  `provider/model`. Messages (`/v1/messages`) is for Claude models only; to stream Claude, use Chat
+  Completions or Messages, not Responses.
 - **Server side only** — the app's backend or an Ambassador. The endpoint does not answer browsers.
 - **A request that could exceed a key's limit is refused up front**, not shortened. To raise a
   limit, create a new key with it, move the app, revoke the old one.
