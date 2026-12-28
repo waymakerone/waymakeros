@@ -341,8 +341,8 @@ it is not available to you — ask; do not put a model provider's own key in the
   create another.
 - **Base URL: `https://ai.waymakerone.com/v1` for the OpenAI SDK, `https://ai.waymakerone.com` for the
   Anthropic SDK** (it adds `/v1/messages` itself). Change the base URL and key only. Model names are
-  `provider/model`. Messages (`/v1/messages`) is for Claude models only; to stream Claude, use Chat
-  Completions or Messages, not Responses.
+  `provider/model`. Messages (`/v1/messages`) is for Claude models only. Streaming works on all
+  three routes, Claude on Responses included.
 - **Server side only** — the app's backend or an Ambassador. The endpoint does not answer browsers.
 - **A request that could exceed a key's limit is refused up front**, not shortened. To raise a
   limit, create a new key with it, move the app, revoke the old one.
