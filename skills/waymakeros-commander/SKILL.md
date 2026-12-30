@@ -318,6 +318,35 @@ These are rich-text documents. Notes belong in MyVault.
 - From the CLI, `waymaker docs create -c` and `docs update -c` set only the search text: the
   document opens empty, or unchanged.
 
+### Tables
+
+- **Read the table's columns first** (`commander_table_get`). A row stores each value under its
+  column's id. Write rows by column name, title or id, and the server maps them. Read values by
+  column id: a value written under a name a table doesn't have is refused, never stored.
+- A partial update changes only the columns you send. Send `expected_version` to refuse a write when
+  someone else changed the row first.
+- **Website intake** lets a website's own form add rows, append only: the website can never read,
+  change or delete them. To put a contact form on a site:
+  1. `commander_table_intake_enable` with `fields`, one per form input. Each field gives a `key`
+     (the input's name), the `column_id` it fills, a `type`, and optionally `max_length` and
+     `required`.
+  2. The response holds `submit_url` **once**. Commander keeps only its hash, so copy it into the
+     page then. Don't log it, and don't repeat it beyond what the person needs. If it's lost,
+     `regenerate: true` makes a new one, and the old one stops working at once.
+  3. Write the form from `form` in that response: POST to `submit_url` with one input per field.
+     - Add the hidden honeypot input named `form.honeypot_field`: empty, hidden with CSS,
+       `tabindex="-1"`, `autocomplete="off"`.
+     - Add a hidden input named `form.submission_field` holding `crypto.randomUUID()`, set once when the page loads, so a double click or a retry is one row.
+     - When `form.captcha` is set, add the Turnstile widget with its `site_key` and `action`.
+     - Send nothing else.
+     - The answer is always `{ok:true}` or a generic error: show the intake's thank-you message,
+       never row data.
+  4. The page must be served from one of the intake's `sites` (the organisation's Host sites, plus
+     `extra_origins`), or every submission is refused.
+- `commander_table_intake_get` shows the settings and the form spec, never the address.
+  `commander_table_intake_disable` stops submissions at once; enabling again restores the same
+  address.
+
 ### Old Sheets
 
 Sheets is retired. The tools read the ones a person already has and can't change them:
