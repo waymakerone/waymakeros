@@ -405,6 +405,10 @@ archive a goal, the person does it in Commander. Check the status you set by rea
 - **`commander_event_list` shows events that start inside the range.** An event that started
   before the range and is still running is missed, and a recurring event appears once, at its first
   occurrence. Widen the range, and read `rrule` for repeats, before saying a time is free.
+- **Calendars shared with the person** show only with `include_shared: true`. Those events have
+  `shared: true`. When `can_edit` is true, pass the event's `calendar_id` as
+  `subscription_calendar_id` to update or delete it. It is someone else's calendar, so confirm first.
+  `commander_event_restore` brings back only an event of the person's own that someone else deleted.
 - The CLI `waymaker calendar` commands are unreliable; use the MCP tools.
 
 ### Files
